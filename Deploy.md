@@ -13,5 +13,6 @@ For this method we need the next files:
 3. **ARM Trusted Firmware (ATF)**. To generate this executable we need to build it with `bitbake arm-trusted-firmware`.
 4. **Power Management Unit Firmware (PMUFW)**. This is created with XSDK
 5. **FSBL**. Created with XSDK
-6. **BOOT.bin**
+6. ***BITSTREAM*. Created using Vivado tools
+7. **BOOT.bin**
 
