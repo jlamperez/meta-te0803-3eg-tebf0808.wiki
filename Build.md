@@ -30,7 +30,7 @@ git clone -b rocko https://github.com/Xilinx/meta-xilinx.git
 git clone https://github.com/jlamperez/meta-te0803-3eg-tebf0808.git
 ```
 
-Now we source poky enviroment to create the build folder
+Source poky enviroment to create the build folder
 
 ```
 source oe-init-build-env
