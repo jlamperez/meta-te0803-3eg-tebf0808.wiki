@@ -7,7 +7,7 @@ For how to deploy and create SD Card image visit the [next page](https://github.
 
 ### Issues
 
-If you have problems you can open an issue and me, comunity or yourself (searhing Google) can help you to solve the problem. 
+If you have problems you can open an issue and me, comunity or yourself (searching Google) can help you to solve the problem. 
 
 Keep in mind that I have created this layer in my free time and I am not responsible of what you do with it ;)
 
