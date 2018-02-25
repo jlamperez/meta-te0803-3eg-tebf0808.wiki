@@ -117,4 +117,4 @@ sudo minicom -D /dev/ttyUSB1
 
 And you should see yocto Linux booting in the board.
 
-![](https://github.com/jlamperez/meta-te0803-3eg-tebf0808/wiki/images/bootbin.png)
+![](https://github.com/jlamperez/meta-te0803-3eg-tebf0808/wiki/images/yocto.png)
