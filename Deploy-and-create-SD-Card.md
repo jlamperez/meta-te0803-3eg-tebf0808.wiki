@@ -82,4 +82,39 @@ Create two partitions
 * 250MiB *fat32* for Boot
 * the rest *ext4* for rootfs
 
+![](https://github.com/jlamperez/meta-te0803-3eg-tebf0808/wiki/images/gparted_2.png)
 
+In the BOOT partition we copy:
+
+* BOOT.bin
+* Image (kernel image binary)
+* te0803-3eg-tebf0808-zynqmp.dtb
+* uEnv.txt
+
+The content of uEnv.txt is the next one:
+
+```
+kernel_image=Image
+devicetree_image=te0803-3eg-tebf0808-zynqmp.dtb
+dtb=system.dtb
+bootargs=console=ttyPS0,115200 root=/dev/mmcblk1p2 rw rootwait earlyprintk
+uenvcmd=echo Copying Linux from SD to RAM... && load mmc $sdbootdev:$partid $fdt_addr ${devicetree_image} && load mmc $sdbootdev:$partid $kernel_addr ${kernel_image} && booti $kernel_addr - $fdt_addr
+```
+
+If we want, we can rename the devicetree like `system.dtb` and do not use any *uEnv.txt*, the board should boot equally.
+
+Decompress rootfs in the second partition
+
+```
+sudo tar x -C /media/user/rootfs/ -f core-image-tebf0808-te0803-3eg-tebf0808-zynqmp.tar.gz
+```
+
+Open Terminal
+
+```
+sudo minicom -D /dev/ttyUSB1
+```
+
+And you should see yocto Linux booting in the board.
+
+![](https://github.com/jlamperez/meta-te0803-3eg-tebf0808/wiki/images/bootbin.png)
