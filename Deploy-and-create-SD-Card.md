@@ -33,6 +33,9 @@ Similar to PMUFW we create an application project *File > New > Application Proj
 
 ![](https://github.com/jlamperez/meta-te0803-3eg-tebf0808/wiki/images/FSBL2.png)
 
+> I have noticed that sometimes the image gets hang when I created FSBL using XSDK.
+> Trenz FSBL is modified and the source code is not the same as in XSDK. 
+
 ### BOOT.bin
 
 To create BOOT.bin in the SDK *Xilinx > Create Boot Image*.
@@ -58,8 +61,25 @@ the_ROM_image:
 }
 ```
 
-To convert this bif file into bin you can use `bootgen` or the SDK.
+To convert this *bif* file into *bin* you can use `bootgen` or the SDK.
 
 ```
 bootgen -image BOOT.bif -arch zynqmp -o BOOT.bin -w on
 ```
+
+## Create SD Card
+
+To prepare the SD Card I use gparted.
+
+Open gparted
+
+```
+sudo gparted /dev/sdb
+```
+
+Create two partitions
+
+* 250MiB *fat32* for Boot
+* the rest *ext4* for rootfs
+
+
